@@ -246,7 +246,7 @@ svg   { flex-shrink: 0; }
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--r-full);
   background: linear-gradient(145deg, rgba(212, 235, 218, 0.85), rgba(182, 224, 194, 0.65));
   border: 1px solid rgba(54, 128, 72, 0.18);
   transition: transform var(--t-med1) var(--ease-spring);
@@ -281,8 +281,8 @@ svg   { flex-shrink: 0; }
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(20, 46, 28, 0.12);
   box-shadow: 0 2px 8px rgba(18, 43, 26, 0.04);
-  border-radius: 12px;
-  padding: 0 5px 0 12px;
+  border-radius: var(--r-full);
+  padding: 0 4px 0 14px;
   height: 38px;
   transition: border-color var(--t-med1) var(--ease-spring),
               box-shadow var(--t-med1) var(--ease-spring),
@@ -314,13 +314,19 @@ svg   { flex-shrink: 0; }
   font-weight: 500;
 }
 .nav-search-inner input::placeholder { color: var(--md-n-400); }
+.nav-search-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(20, 46, 28, 0.14);
+  flex-shrink: 0;
+}
 .nav-search-btn {
   display: flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px;
-  border-radius: 8px;
-  border: 1px solid rgba(54, 128, 72, 0.16);
-  background: rgba(212, 235, 218, 0.65);
-  color: var(--md-pri-800);
+  width: 30px; height: 30px;
+  border-radius: var(--r-full);
+  border: none;
+  background: transparent;
+  color: var(--md-pri-700);
   cursor: pointer;
   box-shadow: none;
   transition: background var(--t-fast), color var(--t-fast), transform var(--t-short2) var(--ease-spring);
@@ -760,16 +766,22 @@ hr.divider {
 
 /* File upload zone */
 .file-zone {
-  border: 2px dashed var(--outline);
+  position: relative;
+  overflow: hidden;
+  border: 2px dashed rgba(54, 128, 72, 0.28);
   border-radius: var(--r-xl);
   padding: var(--sp-6) var(--sp-4);
   text-align: center;
-  background: var(--surf-1);
+  background: rgba(255, 255, 255, 0.62);
   cursor: pointer;
   transition: border-color var(--t-med1) var(--ease-std),
               background var(--t-med1) var(--ease-std);
 }
-.file-zone:hover { border-color: var(--md-pri-500); background: var(--md-pri-100); }
+.file-zone:hover,
+.file-zone.is-dragover {
+  border-color: var(--md-pri-500);
+  background: rgba(212, 235, 218, 0.45);
+}
 .file-zone-icon {
   width: 48px; height: 48px;
   border-radius: var(--r-lg);
@@ -778,11 +790,16 @@ hr.divider {
   margin: 0 auto var(--sp-3);
   color: var(--md-pri-600);
 }
-.file-zone-label { font-size: var(--ts-sm); font-weight: 600; color: var(--md-n-600); margin-bottom: 3px; }
-.file-zone-hint  { font-size: var(--ts-xs); color: var(--md-n-400); margin-bottom: var(--sp-3); }
+.file-zone-label { font-size: var(--ts-sm); font-weight: 600; color: var(--md-n-700); margin-bottom: 3px; word-break: break-word; }
+.file-zone-hint  { font-size: var(--ts-xs); color: var(--md-n-400); margin-bottom: 0; }
 .file-zone input[type="file"] {
-  width: 100%; cursor: pointer;
-  font-size: var(--ts-xs); color: var(--md-n-500);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
 }
 .file-preview {
   display: none; width: 100%; max-height: 180px;
@@ -1931,12 +1948,13 @@ hr.divider {
     width: 100%;
   }
   .nav-logo { padding: 2px 2px 2px 0; gap: 6px; }
-  .nav-logo-emblem { width: 30px; height: 30px; border-radius: 8px; }
+  .nav-logo-emblem { width: 30px; height: 30px; border-radius: var(--r-full); }
   .nav-logo-emblem svg { width: 19px; height: 19px; }
   .nav-logo-name { font-size: 1.12rem; }
   .nav-search { min-width: 0; max-width: 175px; }
-  .nav-search-inner { height: 35px; padding: 0 4px 0 9px; gap: 6px; border-radius: 10px; }
-  .nav-search-btn { width: 26px; height: 26px; border-radius: 7px; }
+  .nav-search-inner { height: 36px; padding: 0 4px 0 10px; gap: 6px; border-radius: var(--r-full); }
+  .nav-search-sep { height: 15px; }
+  .nav-search-btn { width: 26px; height: 26px; border-radius: var(--r-full); }
   .hm-tile { height: 92px; }
   #toast-container { left: 14px; right: 14px; bottom: 14px; align-items: center; }
   .toast { max-width: 100%; width: 100%; }

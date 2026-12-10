@@ -183,16 +183,24 @@
     });
   });
 
-  /* Update file zone label on selection */
+  /* Update file zone label & drag state on selection */
   document.querySelectorAll('.file-zone input[type="file"]').forEach(input => {
-    const label = input.closest('.file-zone')?.querySelector('.file-zone-label');
-    if (!label) return;
+    const zone = input.closest('.file-zone');
+    const label = zone?.querySelector('.file-zone-label');
     input.addEventListener('change', () => {
-      if (input.files?.[0]) {
+      if (label && input.files?.[0]) {
         label.textContent = input.files[0].name;
         label.style.color = 'var(--md-pri-700)';
       }
     });
+    if (zone) {
+      ['dragenter', 'dragover'].forEach(evt =>
+        input.addEventListener(evt, () => zone.classList.add('is-dragover'))
+      );
+      ['dragleave', 'drop'].forEach(evt =>
+        input.addEventListener(evt, () => zone.classList.remove('is-dragover'))
+      );
+    }
   });
 
   /* ── Quantity input & stepper guard ─────────────────────── */
