@@ -1,0 +1,131 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div class="page-hd">
+    <div>
+      <h1 class="page-title">Edit Profile</h1>
+      <p class="page-sub">Manage your contact details, farm bio, and saved delivery addresses</p>
+    </div>
+    <% if (profileUser.role === 'farmer') { %>
+      <a href="/farmer/<%= profileUser._id %>" class="btn btn-outline btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        View Public Storefront
+      </a>
+    <% } %>
+  </div>
+
+  <div class="profile-grid">
+
+    <!-- Account & Farm Details -->
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">Account Details</span>
+        <span class="badge <%= profileUser.role === 'farmer' ? 'badge-farmer' : (profileUser.role === 'admin' ? 'badge-admin' : 'badge-buyer') %>"><%= profileUser.role %></span>
+      </div>
+      <div class="card-body">
+        <form action="/profile" method="POST" class="form-stack">
+
+          <div class="form-group">
+            <label class="form-label" for="name">Full / Farm name</label>
+            <input class="form-input" type="text" id="name" name="name"
+                   value="<%= profileUser.name %>" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Email address</label>
+              <input class="form-input" type="email" id="email"
+                     value="<%= profileUser.email %>" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone number</label>
+              <input class="form-input" type="tel" id="phone" name="phone"
+                     value="<%= profileUser.phone || '' %>"
+                     placeholder="+91 98765 43210"
+                     <%= profileUser.role !== 'admin' ? 'required' : '' %>>
+            </div>
+          </div>
+
+          <% if (profileUser.role === 'farmer') { %>
+            <div class="form-group">
+              <label class="form-label" for="farmLocation">Farm location</label>
+              <input class="form-input" type="text" id="farmLocation" name="farmLocation"
+                     value="<%= profileUser.farmLocation || '' %>"
+                     maxlength="120"
+                     placeholder="e.g. Nashik, Maharashtra">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bio">
+                Farm bio
+                <span style="color:var(--md-n-400);font-weight:400;">(shown on your public storefront)</span>
+              </label>
+              <textarea class="form-textarea" id="bio" name="bio" rows="4" maxlength="400"
+                        placeholder="Tell buyers about your farm, growing practices, and harvest quality..."><%= profileUser.bio || '' %></textarea>
+            </div>
+          <% } %>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:4px;">
+            Save Profile Changes
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Saved Delivery Addresses -->
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">Saved Delivery Addresses</span>
+        <span style="font-size:var(--ts-xs);color:var(--md-n-400);"><%= (profileUser.savedAddresses || []).length %> / 5 saved</span>
+      </div>
+      <div class="card-body">
+
+        <% if (profileUser.savedAddresses && profileUser.savedAddresses.length > 0) { %>
+          <div class="saved-addr-list">
+            <% profileUser.savedAddresses.forEach(function(addr) { %>
+              <div class="saved-addr-item">
+                <div style="min-width:0;flex:1;">
+                  <span class="badge badge-buyer" style="margin-bottom:6px;"><%= addr.label || 'Saved' %></span>
+                  <p style="font-size:var(--ts-sm);color:var(--md-n-700);line-height:1.45;word-break:break-word;"><%= addr.address %></p>
+                </div>
+                <form action="/profile/addresses/delete" method="POST">
+                  <input type="hidden" name="addressId" value="<%= addr._id %>">
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              </div>
+            <% }); %>
+          </div>
+          <hr class="divider" style="margin:18px 0;">
+        <% } else { %>
+          <p style="font-size:var(--ts-sm);color:var(--md-n-400);margin-bottom:16px;">
+            No saved addresses yet. Save an address below for faster one-click checkout.
+          </p>
+        <% } %>
+
+        <% if (!profileUser.savedAddresses || profileUser.savedAddresses.length < 5) { %>
+          <form action="/profile/addresses" method="POST" class="form-stack">
+            <div class="form-group">
+              <label class="form-label" for="addr-label">Address label</label>
+              <input class="form-input" type="text" id="addr-label" name="label"
+                     maxlength="40" placeholder="e.g. Home, Office, Farm" value="Home">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addr-text">Full delivery address</label>
+              <textarea class="form-textarea" id="addr-text" name="address" rows="3"
+                        maxlength="300" placeholder="House/Flat no., Street, City, State, PIN..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-tonal btn-full">
+              + Add Delivery Address
+            </button>
+          </form>
+        <% } %>
+
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

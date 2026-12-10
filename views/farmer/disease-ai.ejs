@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div class="ai-hero">
+    <div class="ai-hero-icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="M11 8a3 3 0 0 1 0 6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </div>
+    <h1 class="ai-hero-title">Plant Disease Detector</h1>
+    <p class="ai-hero-desc">Upload a clear photo of your crop or leaves. Our AI identifies diseases and suggests treatment plans.</p>
+  </div>
+
+  <div style="max-width:560px;margin:0 auto;">
+    <div class="card">
+      <div class="card-body">
+
+        <form action="/farmer/disease-ai" method="POST" enctype="multipart/form-data" class="form-stack">
+
+          <div class="form-group">
+            <label class="form-label">Upload plant / crop image</label>
+            <div class="file-zone">
+              <div class="file-zone-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <p class="file-zone-label">Click to select an image</p>
+              <p class="file-zone-hint">A clear, well-lit photo gives the best results</p>
+              <input type="file" name="image" accept="image/*" required data-preview="disease-preview">
+            </div>
+            <img id="disease-preview" src="" alt="Preview" class="file-preview">
+          </div>
+
+          <button type="submit" class="btn btn-success btn-full btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Analyze Plant
+          </button>
+
+        </form>
+
+        <% if (typeof aiResult !== 'undefined' && aiResult !== null) { %>
+        <hr class="divider">
+        <div class="ai-result">
+          <p class="ai-result-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            AI Analysis Result
+          </p>
+          <img src="<%= uploadedImage %>" alt="Analyzed plant" class="ai-result-img">
+          <div><%- aiResult %></div>
+        </div>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

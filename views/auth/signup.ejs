@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+
+<main class="auth-outer">
+  <div class="auth-card" style="max-width:440px;">
+
+    <div class="auth-brand">
+      <div class="auth-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+      </div>
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-sub">Join AgroFresh &mdash; buy or sell fresh produce</p>
+    </div>
+
+    <form action="/register" method="POST" class="form-stack">
+
+      <div class="form-group">
+        <label class="form-label" for="name">Full name</label>
+        <input class="form-input" type="text" id="name" name="name"
+               placeholder="Your full name" required autocomplete="name">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-input" type="email" id="email" name="email"
+                 placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone number</label>
+          <input class="form-input" type="tel" id="phone" name="phone"
+                 placeholder="+91 98765 43210" required autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" id="password" name="password"
+               placeholder="At least 8 characters" minlength="8" required autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="role">Account type</label>
+        <select class="form-select" id="role" name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="buyer">Buyer &mdash; purchase fresh produce</option>
+          <option value="farmer">Farmer &mdash; list &amp; sell produce</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:6px;">
+        Create Account
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+    </form>
+
+    <p class="auth-foot">
+      Already have an account? &nbsp;<a href="/login">Log in here</a>
+    </p>
+
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

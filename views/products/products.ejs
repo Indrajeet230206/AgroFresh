@@ -1,0 +1,254 @@
+<%- include('../partials/header') %>
+
+<main class="pl-page">
+
+  <% if ((!currentCategory || currentCategory === 'All') && !searchQuery) { %>
+    <section class="hm-hero-wrap">
+      <div class="hm-hero">
+        <div class="hm-hero-content">
+          <span class="hm-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 4 9 9-5 0-9-4-9-9Z"/><path d="M12 3C7 3 3 7 3 12c5 0 9-4 9-9Z"/><path d="M12 21V9"/></svg>
+            Farm-to-Table Marketplace
+          </span>
+          <h1 class="hm-title">Fresh harvests, direct from <span>trusted local farmers</span></h1>
+          <p class="hm-sub">Browse seasonal produce, grains, spices, dairy, and pulses with transparent pricing, live stock, and verified grower ratings.</p>
+
+          <div class="hm-stats-row">
+            <span class="hm-stat-chip"><strong><%= products.length %>+</strong> Fresh Listings</span>
+            <span class="hm-stat-sep" aria-hidden="true"></span>
+            <span class="hm-stat-chip"><strong>6</strong> Farm Categories</span>
+            <span class="hm-stat-sep" aria-hidden="true"></span>
+            <span class="hm-stat-chip"><strong>100%</strong> Direct from Growers</span>
+          </div>
+
+          <% if (user && user.role === 'farmer') { %>
+            <div class="hm-hero-tools">
+              <a href="/farmer/disease-ai" class="hm-tool-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M11 8a3 3 0 0 1 0 6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Plant Disease AI
+              </a>
+              <a href="/farmer/soil-ai" class="hm-tool-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+                Soil &amp; pH AI
+              </a>
+            </div>
+          <% } %>
+        </div>
+
+        <%
+          const inStock = products.filter(p => p.stock > 0);
+          const featured = [];
+          const seenCats = new Set();
+          for (const item of inStock) {
+            if (!seenCats.has(item.category)) {
+              seenCats.add(item.category);
+              featured.push(item);
+            }
+            if (featured.length === 4) break;
+          }
+          for (const item of inStock) {
+            if (featured.length === 4) break;
+            if (!featured.includes(item)) featured.push(item);
+          }
+        %>
+        <% if (featured.length > 0) { %>
+          <div class="hm-mosaic">
+            <% featured.forEach(function(item) { %>
+              <a href="/product/<%= item._id %>" class="hm-tile">
+                <img src="<%= item.imagePath %>" alt="<%= item.name %>">
+                <div class="hm-tile-overlay">
+                  <span class="hm-tile-name"><%= item.name %></span>
+                  <span class="hm-tile-price">&#8377;<%= item.price %>/<%= item.unit || 'kg' %></span>
+                </div>
+              </a>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- ═══════════ HORIZONTAL FROSTED CATEGORY BAR ═══════════ -->
+  <section class="pl-catbar-wrap" aria-label="Product categories">
+    <div class="pl-catbar-inner">
+      <nav class="pl-catbar">
+
+        <a href="/?category=All" class="pl-cat-tab <%= currentCategory === 'All' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span>All Categories</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Vegetables" class="pl-cat-tab <%= currentCategory === 'Vegetables' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.5 4c3.5.6 5.8 3.9 5.2 7.5-.9 5.3-5.4 9.3-9.9 9-1.7-.1-2.9-1.5-2.7-3.2.4-4.3 3.3-8.3 7.4-9.9"/>
+              <path d="M9.3 20.2 5.5 16.5"/>
+              <path d="M9 4.2c1.1-.6 2.2-.9 3.5-.7M13.5 6.2c.7-.9 1.6-1.5 2.7-1.9"/>
+            </svg>
+          </span>
+          <span>Vegetables</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Fruits" class="pl-cat-tab <%= currentCategory === 'Fruits' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9.5c3 0 5.5 2.5 5.5 6 0 3.5-2.5 6.5-5.5 6.5S6.5 19 6.5 15.5c0-3.5 2.5-6 5.5-6Z"/>
+              <path d="M12 9.5c-.3-1.9.6-3.4 2.2-4.3"/>
+              <path d="M9.6 5.8c1.1.2 2 .8 2.4 1.9"/>
+            </svg>
+          </span>
+          <span>Fruits</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Grains" class="pl-cat-tab <%= currentCategory === 'Grains' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21V4"/>
+              <path d="M12 7.5c-1.6.3-2.8-.5-3.2-2M12 7.5c1.6.3 2.8-.5 3.2-2"/>
+              <path d="M12 11.5c-1.6.3-2.8-.5-3.2-2M12 11.5c1.6.3 2.8-.5 3.2-2"/>
+              <path d="M12 15.5c-1.6.3-2.8-.5-3.2-2M12 15.5c1.6.3 2.8-.5 3.2-2"/>
+            </svg>
+          </span>
+          <span>Grains</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Spices" class="pl-cat-tab <%= currentCategory === 'Spices' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 3.5c1.6-.5 2.9.2 3 1.6"/>
+              <path d="M9.8 5.6c3.6.7 6.4 4 6.6 8 .2 3.6-2.1 6.8-5.2 7.1-3 .3-5.6-2.1-6-5.4-.4-3.7 1.5-7.6 4.6-9.7Z"/>
+            </svg>
+          </span>
+          <span>Spices</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Dairy" class="pl-cat-tab <%= currentCategory === 'Dairy' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 2.8h6l1.2 3.4v14.4a1 1 0 0 1-1 1H8.8a1 1 0 0 1-1-1V6.2L9 2.8Z"/>
+              <path d="M7.8 7h8.4"/>
+              <path d="M9 2.8 12 6l3-3.2"/>
+            </svg>
+          </span>
+          <span>Dairy</span>
+        </a>
+        <span class="pl-cat-sep" aria-hidden="true"></span>
+
+        <a href="/?category=Pulses" class="pl-cat-tab <%= currentCategory === 'Pulses' ? 'active' : '' %>">
+          <span class="pl-cat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="9" cy="9" rx="3.5" ry="5" transform="rotate(-25 9 9)"/>
+              <ellipse cx="15.5" cy="15" rx="3.5" ry="5" transform="rotate(20 15.5 15)"/>
+            </svg>
+          </span>
+          <span>Pulses</span>
+        </a>
+
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═══════════ MAIN MARKETPLACE ═══════════ -->
+  <div class="pl-layout">
+    <section class="pl-main">
+
+      <div class="pl-main-hd">
+        <div>
+          <% if (searchQuery) { %>
+            <h1 class="pl-title">Results for &ldquo;<%= searchQuery %>&rdquo;</h1>
+          <% } else if (currentCategory && currentCategory !== 'All') { %>
+            <h1 class="pl-title"><%= currentCategory %></h1>
+          <% } else { %>
+            <h2 class="pl-title">All Fresh Produce</h2>
+          <% } %>
+          <p class="pl-count">
+            <%= products.length %> item<%= products.length !== 1 ? 's' : '' %> available
+            <% if (searchQuery) { %>
+              &nbsp;&middot;&nbsp;<a href="/" style="color:var(--md-pri-700);font-weight:600;text-decoration:none;">Clear search</a>
+            <% } %>
+          </p>
+        </div>
+
+        <% if (products.length > 0) { %>
+          <div class="pl-controls">
+            <div class="pl-sort">
+              <label for="plSortSelect" class="sr-only">Sort products</label>
+              <select id="plSortSelect" class="pl-sort-select">
+                <option value="popular">Sort by: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A-Z</option>
+                <option value="name-desc">Name: Z-A</option>
+              </select>
+              <svg class="pl-sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        <% } %>
+      </div>
+
+      <% if (products.length > 0) { %>
+        <div class="pl-surface">
+          <div class="pl-list" id="plList" data-view="grid">
+            <% products.forEach(function(product) { %>
+              <div class="pl-row" data-name="<%= product.name %>" data-price="<%= product.price %>" data-href="/product/<%= product._id %>" tabindex="0">
+                <a href="/product/<%= product._id %>" class="pl-row-img-wrap" aria-label="<%= product.name %>">
+                  <img src="<%= product.imagePath %>" alt="<%= product.name %>" class="pl-row-img" loading="lazy">
+                </a>
+
+                <div class="pl-row-body">
+                  <div class="pl-row-info">
+                    <span class="pl-row-cat"><%= product.category %></span>
+                    <a href="/product/<%= product._id %>" class="pl-row-name"><%= product.name %></a>
+                    <% if (product.farmerId && product.farmerId.name) { %>
+                      <span class="pl-row-farmer"><%= product.farmerId.name %></span>
+                    <% } %>
+                  </div>
+
+                  <div class="pl-row-foot">
+                    <div class="pl-row-price">&#8377;<%= product.price %><span>/<%= product.unit || 'kg' %></span></div>
+
+                    <div class="pl-row-actions">
+                      <% if (product.stock > 0) { %>
+                        <form action="/add-to-cart" method="POST" class="pl-add-form">
+                          <input type="hidden" name="productId" value="<%= product._id %>">
+                          <input type="hidden" name="quantity" value="1">
+                          <button type="submit" class="pl-add-btn">+ Add</button>
+                        </form>
+                      <% } else { %>
+                        <button type="button" class="pl-add-btn is-out" disabled>Out</button>
+                      <% } %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="card pl-empty">
+          <div class="pl-empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 4 9 9-5 0-9-4-9-9Z"/><path d="M12 3C7 3 3 7 3 12c5 0 9-4 9-9Z"/><path d="M12 21V9"/></svg>
+          </div>
+          <p class="empty-title">No products found</p>
+          <p class="empty-sub">Try clearing your search or choosing another category.</p>
+          <a href="/" class="btn btn-outline btn-sm" style="margin-top:14px;">Show All Products</a>
+        </div>
+      <% } %>
+
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

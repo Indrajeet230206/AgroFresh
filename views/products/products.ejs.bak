@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<nav class="category-bar">
+  <a href="/?category=All"        class="category-item <%= currentCategory === 'All'        ? 'active' : '' %>">
+    <svg class="cat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    All
+  </a>
+  <a href="/?category=Vegetables" class="category-item <%= currentCategory === 'Vegetables' ? 'active' : '' %>"><span class="cat-icon">🥦</span> Vegetables</a>
+  <a href="/?category=Fruits"     class="category-item <%= currentCategory === 'Fruits'     ? 'active' : '' %>"><span class="cat-icon">🍎</span> Fruits</a>
+  <a href="/?category=Grains"     class="category-item <%= currentCategory === 'Grains'     ? 'active' : '' %>"><span class="cat-icon">🌾</span> Grains</a>
+  <a href="/?category=Spices"     class="category-item <%= currentCategory === 'Spices'     ? 'active' : '' %>"><span class="cat-icon">🌶️</span> Spices</a>
+  <a href="/?category=Dairy"      class="category-item <%= currentCategory === 'Dairy'      ? 'active' : '' %>"><span class="cat-icon">🥛</span> Dairy</a>
+</nav>
+
+<main class="container">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">
+        <% if (currentCategory && currentCategory !== 'All') { %><%= currentCategory %><% } else { %>All Products<% } %>
+      </h1>
+      <p class="page-subtitle"><%= products.length %> item<%= products.length !== 1 ? 's' : '' %> available</p>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <% if (products.length > 0) { %>
+      <% products.forEach(function(product) { %>
+        <a href="/product/<%= product._id %>" class="product-card" style="text-decoration:none;color:inherit;">
+          <div class="product-img-wrap">
+            <img src="<%= product.imagePath %>" alt="<%= product.name %>" class="product-img">
+            <span class="product-badge"><%= product.category %></span>
+          </div>
+          <div class="product-info">
+            <h4><%= product.name %></h4>
+            <p class="product-price">₹<%= product.price %> <span class="product-unit">/ unit</span></p>
+          </div>
+        </a>
+      <% }); %>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-icon">🌱</div>
+        <p>No products in this category yet.</p>
+      </div>
+    <% } %>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

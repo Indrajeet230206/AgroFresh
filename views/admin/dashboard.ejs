@@ -1,0 +1,184 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div class="page-hd">
+    <div>
+      <h1 class="page-title">Admin Panel</h1>
+      <p class="page-sub">Platform overview &amp; management</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <p class="stat-label">Total Users</p>
+      <p class="stat-value c-pri"><%= users.length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <p class="stat-label">Products Listed</p>
+      <p class="stat-value c-ok"><%= products.length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <p class="stat-label">Total Orders</p>
+      <p class="stat-value c-warn"><%= orders.length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="stat-label">Delivered</p>
+      <p class="stat-value c-ok"><%= orders.filter(o => o.status === 'Delivered').length %></p>
+    </div>
+
+  </div>
+
+  <!-- All Orders -->
+  <div class="table-wrap">
+    <div class="table-hd">
+      <span class="table-hd-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        All Platform Orders
+      </span>
+      <span class="table-hd-meta"><%= orders.length %> records</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Buyer</th>
+            <th>Farmer</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function(order) {
+              let bc = 'badge-pending';
+              if (order.status === 'Confirmed' || order.status === 'Processing')       bc = 'badge-process';
+              if (order.status === 'Shipped'   || order.status === 'Out for Delivery') bc = 'badge-delivery';
+              if (order.status === 'Delivered')                                        bc = 'badge-delivered';
+              if (order.status === 'Cancelled')                                        bc = 'badge-cancelled';
+          %>
+          <tr>
+            <td class="td-bold"><%= order.productId ? order.productId.name : 'Deleted' %></td>
+            <td><% if (order.productId) { %>&#8377;<%= order.productId.price %><% } else { %>&mdash;<% } %></td>
+            <td><%= order.buyerId  ? order.buyerId.name  : 'Deleted User' %></td>
+            <td><%= order.farmerId ? order.farmerId.name : 'Deleted User' %></td>
+            <td style="white-space:nowrap;font-size:var(--ts-xs);"><%= order.orderDate.toDateString() %></td>
+            <td><span class="badge <%= bc %>"><%= order.status %></span></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Registered Users -->
+  <div class="table-wrap">
+    <div class="table-hd">
+      <span class="table-hd-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Registered Users
+      </span>
+      <span class="table-hd-meta"><%= users.length %> users</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) {
+              let rc = 'badge-buyer';
+              if (u.role === 'farmer') rc = 'badge-farmer';
+              if (u.role === 'admin')  rc = 'badge-admin';
+          %>
+          <tr>
+            <td class="td-bold"><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td><% if (u.phone) { %><%= u.phone %><% } else { %>&mdash;<% } %></td>
+            <td><span class="badge <%= rc %>"><%= u.role %></span></td>
+            <td>
+              <% if (u.role !== 'admin') { %>
+                <form action="/admin/delete-user/<%= u._id %>" method="POST"
+                      data-confirm="Delete &ldquo;<%= u.name %>&rdquo;? Any product listings and reviews for this account will also be deleted.">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              <% } else { %>
+                <span style="font-size:var(--ts-xs);color:var(--md-n-400);">Protected</span>
+              <% } %>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- All Products -->
+  <div class="table-wrap">
+    <div class="table-hd">
+      <span class="table-hd-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        All Products
+      </span>
+      <span class="table-hd-meta"><%= products.length %> listings</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Farmer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function(product) { %>
+          <tr>
+            <td>
+              <img src="<%= product.imagePath %>" alt="<%= product.name %>"
+                   style="width:42px;height:42px;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--outline-var);display:block;">
+            </td>
+            <td class="td-bold"><%= product.name %></td>
+            <td>
+              <span class="badge badge-buyer" style="text-transform:none;letter-spacing:0;">
+                <%= product.category %>
+              </span>
+            </td>
+            <td class="td-bold" style="color:var(--md-pri-700);">&#8377;<%= product.price %></td>
+            <td><%= product.farmerId ? product.farmerId.name : 'Unknown' %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>

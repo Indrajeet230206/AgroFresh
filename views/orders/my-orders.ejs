@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div class="page-hd">
+    <div>
+      <h1 class="page-title">My Orders</h1>
+      <p class="page-sub"><%= orders.length %> order<%= orders.length !== 1 ? 's' : '' %> placed</p>
+    </div>
+    <a href="/" class="btn btn-outline btn-sm">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Shop More
+    </a>
+  </div>
+
+  <% if (orders.length > 0) { %>
+
+  <div class="ord-list">
+    <% orders.forEach(function(order) {
+        let bc = 'badge-pending';
+        if (order.status === 'Confirmed' || order.status === 'Processing')       bc = 'badge-process';
+        if (order.status === 'Shipped'   || order.status === 'Out for Delivery') bc = 'badge-delivery';
+        if (order.status === 'Delivered')                                        bc = 'badge-delivered';
+        if (order.status === 'Cancelled')                                        bc = 'badge-cancelled';
+    %>
+    <div class="ord-entry">
+
+      <div class="ord-entry-hd">
+        <span class="ord-entry-date"><%= order.orderDate.toDateString() %></span>
+        <span class="badge <%= bc %>"><%= order.status %></span>
+      </div>
+
+      <div class="item-row">
+        <% if (order.productId) { %>
+          <img src="<%= order.productId.imagePath %>" class="item-thumb" alt="product">
+        <% } else { %>
+          <div class="item-thumb-ph">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+        <% } %>
+
+        <div class="item-info">
+          <p class="item-name"><%= order.productId ? order.productId.name : 'Product no longer available' %></p>
+          <p class="item-sub">
+            Qty: <strong><%= order.quantity %> <%= order.unit || 'kg' %></strong>
+            &nbsp;&middot;&nbsp;
+            Farmer: <strong><%= order.farmerId ? order.farmerId.name : 'Unknown' %></strong>
+            <% if (order.farmerId && order.farmerId.phone) { %>
+              &nbsp;&middot;&nbsp;Phone: <%= order.farmerId.phone %>
+            <% } %>
+          </p>
+        </div>
+
+        <div style="text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <div>
+            <p class="item-price">&#8377;&nbsp;<%= order.totalPrice %></p>
+            <p style="font-size:var(--ts-xs);color:var(--md-n-400);margin-top:3px;">Total paid</p>
+          </div>
+          <% if (order.status === 'Delivered' && order.farmerId) { %>
+            <a href="/farmer/<%= order.farmerId._id %>#reviews" class="btn btn-tonal btn-sm">Rate Farmer</a>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+    <% }); %>
+  </div>
+
+  <% } else { %>
+  <div class="card" style="padding:64px 32px;text-align:center;">
+    <div class="empty-icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <p class="empty-title">No orders yet</p>
+    <p class="empty-sub">Start shopping to see your order history here.</p>
+    <a href="/" class="btn btn-primary">Browse Fresh Produce</a>
+  </div>
+  <% } %>
+
+</main>
+
+<%- include('../partials/footer') %>

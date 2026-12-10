@@ -1,0 +1,209 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <a href="/" class="btn btn-ghost btn-sm">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Marketplace
+    </a>
+    <% if (user && user.userId && String(user.userId) === String(farmer._id)) { %>
+      <a href="/profile" class="btn btn-outline btn-sm">Edit My Farm Profile</a>
+    <% } %>
+  </div>
+
+  <!-- Farmer Hero / Trust Summary -->
+  <section class="card farmer-hero-card">
+    <div class="farmer-hero-main">
+      <div class="farmer-avatar">
+        <span><%= farmer.name.charAt(0).toUpperCase() %></span>
+      </div>
+      <div class="farmer-hero-info">
+        <div class="farmer-title-row">
+          <h1 class="page-title" style="margin:0;"><%= farmer.name %></h1>
+          <% if (ratingStats.reviewCount > 0 && ratingStats.avgRating >= 4.0) { %>
+            <span class="badge badge-farmer">Trusted Farmer</span>
+          <% } else { %>
+            <span class="badge badge-buyer">Local Grower</span>
+          <% } %>
+        </div>
+
+        <div class="farmer-meta-row">
+          <span class="rating-pill">
+            <span class="star-glyph">&#9733;</span>
+            <% if (ratingStats.reviewCount > 0) { %>
+              <strong><%= ratingStats.avgRating %></strong>
+              <span>(<%= ratingStats.reviewCount %> review<%= ratingStats.reviewCount === 1 ? '' : 's' %>)</span>
+            <% } else { %>
+              <span>New Farmer &middot; No ratings yet</span>
+            <% } %>
+          </span>
+
+          <% if (farmer.farmLocation) { %>
+            <span class="farmer-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <%= farmer.farmLocation %>
+            </span>
+          <% } %>
+
+          <% if (farmer.phone) { %>
+            <span class="farmer-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <%= farmer.phone %>
+            </span>
+          <% } %>
+
+          <span class="farmer-meta-item">
+            Joined <%= farmer.createdAt ? new Date(farmer.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : 'AgroFresh' %>
+          </span>
+        </div>
+
+        <p class="farmer-bio">
+          <%= farmer.bio ? farmer.bio : 'Local agricultural producer supplying fresh, farm-direct produce on AgroFresh.' %>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Listings -->
+  <% const activeListings = products.filter(p => p.stock > 0); %>
+  <section style="margin-top:28px;">
+    <div class="page-hd">
+      <div>
+        <h2 class="page-title" style="font-size:1.35rem;">Active Listings</h2>
+        <p class="page-sub"><%= activeListings.length %> available product<%= activeListings.length === 1 ? '' : 's' %> from <%= farmer.name %></p>
+      </div>
+    </div>
+
+    <% if (activeListings.length > 0) { %>
+      <div class="pl-surface">
+        <div class="pl-list" data-view="grid">
+          <% activeListings.forEach(function(product) { %>
+            <div class="pl-row" data-href="/product/<%= product._id %>" tabindex="0">
+              <a href="/product/<%= product._id %>" class="pl-row-img-wrap" aria-label="<%= product.name %>">
+                <img src="<%= product.imagePath %>" alt="<%= product.name %>" class="pl-row-img" loading="lazy">
+              </a>
+              <div class="pl-row-body">
+                <div class="pl-row-info">
+                  <a href="/product/<%= product._id %>" class="pl-row-name"><%= product.name %></a>
+                  <span class="pl-row-farmer"><%= product.category %></span>
+                </div>
+                <div class="pl-row-foot">
+                  <div class="pl-row-price">&#8377;<%= product.price %><span>/<%= product.unit || 'kg' %></span></div>
+                  <div class="pl-row-actions">
+                    <form action="/add-to-cart" method="POST" class="pl-add-form">
+                      <input type="hidden" name="productId" value="<%= product._id %>">
+                      <input type="hidden" name="quantity" value="1">
+                      <button type="submit" class="pl-add-btn">+ Add</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="card" style="padding:36px;text-align:center;">
+        <p class="empty-title">No active listings right now</p>
+        <p class="empty-sub">Check back soon for fresh harvests from this farmer.</p>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- Verified Buyer Reviews & Rating Form -->
+  <section id="reviews" style="margin-top:36px;padding-top:28px;border-top:1px solid rgba(20, 46, 28, 0.09);">
+    <div class="page-hd">
+      <div>
+        <h2 class="page-title" style="font-size:1.35rem;">Buyer Trust &amp; Reviews</h2>
+        <p class="page-sub">Ratings can only be submitted by buyers with a delivered order from this farmer</p>
+      </div>
+    </div>
+
+    <div class="reviews-layout">
+
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title"><%= existingReview ? 'Update Your Rating' : 'Rate This Farmer' %></span>
+        </div>
+        <div class="card-body">
+          <% if (canReview) { %>
+            <form action="/farmer/<%= farmer._id %>/review" method="POST" class="form-stack">
+              <div class="form-group">
+                <label class="form-label" for="rating">Rating</label>
+                <select class="form-select" id="rating" name="rating" required>
+                  <option value="5" <%= existingReview && existingReview.rating === 5 ? 'selected' : (!existingReview ? 'selected' : '') %>>5 Stars &mdash; Excellent quality &amp; reliability</option>
+                  <option value="4" <%= existingReview && existingReview.rating === 4 ? 'selected' : '' %>>4 Stars &mdash; Very good produce</option>
+                  <option value="3" <%= existingReview && existingReview.rating === 3 ? 'selected' : '' %>>3 Stars &mdash; Satisfactory</option>
+                  <option value="2" <%= existingReview && existingReview.rating === 2 ? 'selected' : '' %>>2 Stars &mdash; Below expectations</option>
+                  <option value="1" <%= existingReview && existingReview.rating === 1 ? 'selected' : '' %>>1 Star &mdash; Poor experience</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comment">Review comment <span style="color:var(--md-n-400);font-weight:400;">(optional)</span></label>
+                <textarea class="form-textarea" id="comment" name="comment" rows="3" maxlength="500"
+                          placeholder="Share freshness, packaging, and delivery experience..."><%= existingReview ? existingReview.comment : '' %></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <%= existingReview ? 'Update Review' : 'Submit Verified Review' %>
+              </button>
+            </form>
+          <% } else if (user && user.userId && String(user.userId) === String(farmer._id)) { %>
+            <p style="font-size:var(--ts-sm);color:var(--md-n-500);">
+              This is your public farmer storefront. Buyers who receive delivered orders from you can leave verified trust ratings here.
+            </p>
+          <% } else if (user && user.userId) { %>
+            <p style="font-size:var(--ts-sm);color:var(--md-n-500);">
+              Only buyers with a <strong>Delivered</strong> order from <strong><%= farmer.name %></strong> can leave a rating.
+            </p>
+          <% } else { %>
+            <p style="font-size:var(--ts-sm);color:var(--md-n-500);margin-bottom:12px;">
+              Log in as a buyer with a delivered order to rate this farmer.
+            </p>
+            <a href="/login" class="btn btn-outline btn-sm">Log In</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">Customer Reviews</span>
+          <span style="font-size:var(--ts-xs);color:var(--md-n-400);"><%= reviews.length %> total</span>
+        </div>
+        <div class="card-body">
+          <% if (reviews.length > 0) { %>
+            <div class="review-list">
+              <% reviews.forEach(function(rev) { %>
+                <div class="review-card">
+                  <div class="review-card-hd">
+                    <div>
+                      <strong><%= rev.buyerId ? rev.buyerId.name : 'Verified Buyer' %></strong>
+                      <span class="badge badge-delivered" style="margin-left:6px;">Verified Order</span>
+                    </div>
+                    <span class="star-row" aria-label="<%= rev.rating %> out of 5 stars">
+                      <% for (let i = 1; i <= 5; i++) { %>
+                        <span class="<%= i <= rev.rating ? 'star-on' : 'star-off' %>">&#9733;</span>
+                      <% } %>
+                    </span>
+                  </div>
+                  <% if (rev.comment) { %>
+                    <p class="review-comment"><%= rev.comment %></p>
+                  <% } %>
+                  <p class="review-date"><%= new Date(rev.updatedAt || rev.createdAt).toDateString() %></p>
+                </div>
+              <% }); %>
+            </div>
+          <% } else { %>
+            <p style="font-size:var(--ts-sm);color:var(--md-n-400);text-align:center;padding:24px 0;">
+              No reviews yet for this farmer.
+            </p>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>

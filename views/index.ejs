@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<% if (user && user.role === 'farmer') { %>
+<div class="tool-banner">
+  <span class="tool-banner-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6v6l4 2"/></svg>
+    Farmer Tools
+  </span>
+  <a href="/farmer/disease-ai" class="tool-chip">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Disease Detector
+  </a>
+  <a href="/farmer/soil-ai" class="tool-chip">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Soil Analyzer
+  </a>
+</div>
+<% } %>
+
+<nav class="category-bar" aria-label="Product categories">
+  <a href="/?category=All"        class="category-item <%= currentCategory === 'All'        ? 'active' : '' %>">
+    <svg class="cat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    All
+  </a>
+  <a href="/?category=Vegetables" class="category-item <%= currentCategory === 'Vegetables' ? 'active' : '' %>"><span class="cat-icon">🥦</span> Vegetables</a>
+  <a href="/?category=Fruits"     class="category-item <%= currentCategory === 'Fruits'     ? 'active' : '' %>"><span class="cat-icon">🍎</span> Fruits</a>
+  <a href="/?category=Grains"     class="category-item <%= currentCategory === 'Grains'     ? 'active' : '' %>"><span class="cat-icon">🌾</span> Grains</a>
+  <a href="/?category=Spices"     class="category-item <%= currentCategory === 'Spices'     ? 'active' : '' %>"><span class="cat-icon">🌶️</span> Spices</a>
+  <a href="/?category=Dairy"      class="category-item <%= currentCategory === 'Dairy'      ? 'active' : '' %>"><span class="cat-icon">🥛</span> Dairy</a>
+</nav>
+
+<main class="main-wrap">
+
+  <div class="page-hd">
+    <div>
+      <h1 class="page-title">Fresh Harvest</h1>
+      <p class="page-sub">Direct from farmers &nbsp;&middot;&nbsp; <%= products.length %> product<%= products.length !== 1 ? 's' : '' %> available</p>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <% if (products.length > 0) { %>
+      <% products.forEach(function(product) { %>
+        <a href="/product/<%= product._id %>" class="product-card" style="text-decoration:none;color:inherit;">
+          <div class="product-img-wrap">
+            <img src="<%= product.imagePath %>" alt="<%= product.name %>" class="product-img" loading="lazy">
+            <span class="product-badge"><%= product.category %></span>
+          </div>
+          <div class="product-info">
+            <h4 class="product-name"><%= product.name %></h4>
+            <p class="product-price">₹<%= product.price %> <span class="product-unit">/ <%= product.unit || 'kg' %></span></p>
+          </div>
+        </a>
+      <% }); %>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <p class="empty-title">No products available right now</p>
+        <p class="empty-sub">Our farmers are busy harvesting. Check back soon!</p>
+        <a href="/" class="btn btn-tonal">Refresh</a>
+      </div>
+    <% } %>
+  </div>
+
+<%- include('partials/footer') %>

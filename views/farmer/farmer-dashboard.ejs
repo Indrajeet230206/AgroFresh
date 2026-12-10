@@ -1,0 +1,222 @@
+<%- include('../partials/header') %>
+
+<main class="main-wrap">
+
+  <div class="page-hd">
+    <div>
+      <h1 class="page-title">Farmer Dashboard</h1>
+      <p class="page-sub">Manage your orders and listings</p>
+    </div>
+    <a href="/farmer/add-product" class="btn btn-primary btn-sm">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Product
+    </a>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <p class="stat-label">Total Orders</p>
+      <p class="stat-value c-pri"><%= orders.length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <p class="stat-label">Active Listings</p>
+      <p class="stat-value c-ok"><%= products.length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="stat-label">Delivered</p>
+      <p class="stat-value c-ok"><%= orders.filter(o => o.status === 'Delivered').length %></p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <p class="stat-label">Pending</p>
+      <p class="stat-value c-warn"><%= orders.filter(o => o.status === 'Pending').length %></p>
+    </div>
+
+  </div>
+
+  <!-- ═══════ AI TOOLS — highest priority feature, right after stats ═══════ -->
+  <div class="ai-tools-section">
+    <div class="ai-tools-hd">
+      <span class="ai-tools-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+        AI Tools
+      </span>
+    </div>
+
+    <div class="ai-tools-grid">
+
+      <a href="/farmer/disease-ai" class="ai-tool-card">
+        <div class="ai-tool-top">
+          <div class="ai-tool-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c4-3 7-8 6.5-13-.3-2.7-2.8-4.7-5.3-3.9C10.7 4.8 9.5 7 9.8 9.3c.3 2.2 2 3.8 4.2 3.5"/>
+              <path d="M12 21 5 14"/>
+              <circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <span class="ai-tool-title">Plant Disease Detector</span>
+        </div>
+        <p class="ai-tool-desc">Upload a crop image and instantly identify possible diseases affecting your plants.</p>
+        <span class="ai-tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a href="/farmer/soil-ai" class="ai-tool-card">
+        <div class="ai-tool-top">
+          <div class="ai-tool-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="21" x2="12" y2="4"/>
+              <path d="M12 7.5l-3-2M12 7.5l3-2"/>
+              <path d="M12 11.5l-3-2M12 11.5l3-2"/>
+              <path d="M12 15.5l-3-2M12 15.5l3-2"/>
+            </svg>
+          </div>
+          <span class="ai-tool-title">Soil &amp; Crop Analyzer</span>
+        </div>
+        <p class="ai-tool-desc">Get useful recommendations by analyzing your soil and crop growing conditions.</p>
+        <span class="ai-tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="dash-grid">
+
+    <!-- Orders panel -->
+    <div class="dash-panel">
+      <div class="dash-panel-hd">
+        <span class="dash-panel-title">
+          <div class="dash-panel-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          Customer Orders
+        </span>
+        <span class="badge badge-process"><%= orders.length %> total</span>
+      </div>
+
+      <div class="dash-panel-body">
+        <% if (orders.length > 0) { %>
+          <% orders.forEach(function(order) {
+              let sc = '';
+              if (order.status === 'Delivered') sc = 'st-delivered';
+              if (order.status === 'Pending')   sc = 'st-pending';
+          %>
+          <div class="order-card <%= sc %>">
+
+            <div class="order-top">
+              <div style="min-width:0;">
+                <p class="order-prod"><%= order.productId ? order.productId.name : '(Deleted product)' %></p>
+                <p class="order-sub">
+                  Qty: <strong><%= order.quantity %></strong> <%= order.unit || 'kg' %>
+                  &nbsp;&middot;&nbsp;
+                  Name : <strong><%= order.buyerId ? order.buyerId.name : 'Unknown buyer' %></strong>
+                </p>
+                <p class="order-sub" style="margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <%= order.buyerAddress %>
+                  &nbsp;&middot;&nbsp;
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <%= order.buyerPhone %>
+                </p>
+              </div>
+              <div style="flex-shrink:0;text-align:right;">
+                <p class="order-amt">&#8377;&nbsp;<%= order.totalPrice %></p>
+                <p class="order-date"><%= order.orderDate.toDateString() %></p>
+              </div>
+            </div>
+
+            <form action="/farmer/update-order" method="POST" class="status-row">
+              <input type="hidden" name="orderId" value="<%= order._id %>">
+              <label for="status-<%= order._id %>">Status:</label>
+              <select name="newStatus" id="status-<%= order._id %>">
+                <option value="Pending"          <%= order.status==='Pending'          ?'selected':'' %>>Pending</option>
+                <option value="Processing"       <%= order.status==='Processing'       ?'selected':'' %>>Processing</option>
+                <option value="Out for Delivery" <%= order.status==='Out for Delivery' ?'selected':'' %>>Out for Delivery</option>
+                <option value="Delivered"        <%= order.status==='Delivered'        ?'selected':'' %>>Delivered</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Update</button>
+            </form>
+
+          </div>
+          <% }); %>
+        <% } else { %>
+          <div class="empty-state" style="padding:32px 16px;">
+            <div class="empty-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <p class="empty-title">No orders yet</p>
+            <p class="empty-sub">Orders will appear here once buyers purchase your products.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Sidebar: listings -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- My listings mini panel -->
+      <div class="dash-panel">
+        <div class="dash-panel-hd">
+          <span class="dash-panel-title">
+            <div class="dash-panel-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            My Listings
+          </span>
+          <a href="/farmer/products" class="btn btn-ghost btn-sm">Manage</a>
+        </div>
+
+        <div class="dash-panel-body">
+          <% if (products.length > 0) { %>
+            <% products.forEach(function(product) { %>
+            <div class="mini-row">
+              <img src="<%= product.imagePath %>" alt="<%= product.name %>" class="mini-thumb">
+              <div style="flex:1;min-width:0;">
+                <p class="mini-name"><%= product.name %></p>
+                <p class="mini-meta">&#8377;<%= product.price %> &middot; <%= product.category %></p>
+              </div>
+              <a href="/farmer/edit-product/<%= product._id %>" class="btn btn-ghost btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </a>
+            </div>
+            <% }); %>
+          <% } else { %>
+            <p style="font-size:var(--ts-sm);color:var(--md-n-400);text-align:center;padding:20px 0;">No products listed yet.</p>
+          <% } %>
+
+          <div style="margin-top:14px;">
+            <a href="/farmer/add-product" class="btn btn-primary btn-full">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add New Product
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<%- include('../partials/footer') %>
