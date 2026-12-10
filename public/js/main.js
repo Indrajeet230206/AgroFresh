@@ -105,13 +105,23 @@
     }, ms);
   };
 
-  /* Auto-fire flash messages as toasts */
+  /* Auto-fire flash messages as toasts (skip on browser back/forward restores) */
+  const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const isBackForward = navEntry && navEntry.type === 'back_forward';
   document.querySelectorAll('.flash-data-item').forEach((el, idx) => {
     const msg = el.dataset.message;
     const type = el.dataset.type;
-    if (msg) {
+    el.remove();
+    if (msg && !isBackForward) {
       setTimeout(() => showToast(msg, type), 350 + idx * 180);
     }
+  });
+
+  window.addEventListener('pagehide', () => {
+    toastContainer.innerHTML = '';
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) toastContainer.innerHTML = '';
   });
 
   /* Auto-dismiss flash banners */

@@ -49,6 +49,14 @@ app.set("views", path.join(__dirname, "views"));
 // Tell Express where to find static files (CSS, JS, images)
 app.use(express.static(path.join(__dirname, "public")));
 
+// Prevent browsers from caching dynamic HTML responses (avoids stale flash messages on Back navigation)
+app.use((req, res, next) => {
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+  next();
+});
+
 // Allow Express to read data sent from HTML forms
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
