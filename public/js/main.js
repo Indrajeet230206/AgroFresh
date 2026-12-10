@@ -185,14 +185,41 @@
     });
   });
 
-  /* ── Quantity input guard ───────────────────────────────── */
+  /* ── Quantity input & stepper guard ─────────────────────── */
   document.querySelectorAll('.qty-input').forEach(input => {
-    input.addEventListener('input', () => {
+    const normalizeQty = (allowEmpty) => {
+      const raw = input.value.trim();
+      if (allowEmpty && raw === '') return;
+      const max = parseInt(input.getAttribute('max'), 10);
+      let v = parseInt(raw, 10);
+      if (isNaN(v) || v < 1) v = 1;
+      if (!isNaN(max) && v > max) v = max;
+      input.value = String(v);
+    };
+
+    input.addEventListener('input', () => normalizeQty(true));
+    input.addEventListener('change', () => normalizeQty(false));
+    input.addEventListener('blur', () => normalizeQty(false));
+
+    const form = input.closest('form');
+    if (form) {
+      form.addEventListener('submit', () => normalizeQty(false));
+    }
+  });
+
+  document.querySelectorAll('[data-qty-step]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stepper = btn.closest('.qty-stepper');
+      const input = stepper && stepper.querySelector('.qty-input');
+      if (!input) return;
+      const step = parseInt(btn.dataset.qtyStep, 10) || 0;
       const max = parseInt(input.getAttribute('max'), 10);
       let v = parseInt(input.value, 10);
       if (isNaN(v) || v < 1) v = 1;
+      v += step;
+      if (v < 1) v = 1;
       if (!isNaN(max) && v > max) v = max;
-      input.value = v;
+      input.value = String(v);
     });
   });
 
