@@ -45,7 +45,13 @@
       <% } %>
 
       <div class="product-actions">
-        <% if (product.stock > 0) { %>
+        <% const isOwner = Boolean(user && user.userId && product.farmerId && String(user.userId) === String(product.farmerId._id || product.farmerId)); %>
+        <% if (isOwner) { %>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:var(--ts-sm);color:var(--md-n-600);font-weight:500;">This is your product listing.</span>
+            <a href="/farmer/edit-product/<%= product._id %>" class="btn btn-outline btn-sm">Edit Listing</a>
+          </div>
+        <% } else if (product.stock > 0) { %>
           <form action="/add-to-cart" method="POST" class="product-form">
             <input type="hidden" name="productId" value="<%= product._id %>">
             <div class="qty-row">
@@ -125,11 +131,16 @@
                 <div class="pl-row-foot">
                   <div class="pl-row-price">&#8377;<%= item.price %><span>/<%= item.unit || 'kg' %></span></div>
                   <div class="pl-row-actions">
-                    <form action="/add-to-cart" method="POST" class="pl-add-form">
-                      <input type="hidden" name="productId" value="<%= item._id %>">
-                      <input type="hidden" name="quantity" value="1">
-                      <button type="submit" class="pl-add-btn">+ Add</button>
-                    </form>
+                    <% const isRelOwner = Boolean(user && user.userId && item.farmerId && String(user.userId) === String(item.farmerId._id || item.farmerId)); %>
+                    <% if (isRelOwner) { %>
+                      <a href="/farmer/edit-product/<%= item._id %>" class="pl-owner-link">Edit</a>
+                    <% } else { %>
+                      <form action="/add-to-cart" method="POST" class="pl-add-form">
+                        <input type="hidden" name="productId" value="<%= item._id %>">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="pl-add-btn">+ Add</button>
+                      </form>
+                    <% } %>
                   </div>
                 </div>
               </div>

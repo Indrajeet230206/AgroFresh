@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23368048'/%3E%3Cpath d='M9 22c0-7 5-12 14-13-1 9-6 14-13 13Z' fill='%23d4ebda'/%3E%3Cpath d='M9 23c3-4 7-7 12-9' stroke='%231c4428' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <!-- Lucide Icons (lightweight icon CDN) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
@@ -18,10 +18,11 @@
 
   <!-- Logo -->
   <a href="/" class="nav-logo" aria-label="AgroFresh Home">
-    <span class="nav-logo-leaf" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M5 19C5 11.5 10.5 6 20 5C19 14.5 13.5 20 6 19Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M5 20C8.5 15.5 12.5 12 17.5 9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <span class="nav-logo-emblem" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <path d="M14 23V11" stroke="#286038" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M14 14C14 8.5 18.5 5 24 5C24 10.5 20.5 14 14 14Z" fill="#4a9e5c" fill-opacity="0.28" stroke="#286038" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14 17C14 12.2 10 9 5 9C5 13.8 8.2 17 14 17Z" fill="#72b883" fill-opacity="0.34" stroke="#368048" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
     </span>
     <span class="nav-logo-name">Agro<span>Fresh</span></span>
@@ -31,10 +32,15 @@
   <div class="nav-search">
     <form action="/" method="GET">
       <div class="nav-search-inner">
+        <span class="nav-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
         <input type="text" name="search" placeholder="Search produce, grains, dairy…" autocomplete="off">
         <button type="submit" class="nav-search-btn" aria-label="Search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
           </svg>
         </button>
       </div>

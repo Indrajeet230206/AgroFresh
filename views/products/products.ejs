@@ -220,7 +220,10 @@
                     <div class="pl-row-price">&#8377;<%= product.price %><span>/<%= product.unit || 'kg' %></span></div>
 
                     <div class="pl-row-actions">
-                      <% if (product.stock > 0) { %>
+                      <% const isOwner = Boolean(user && user.userId && product.farmerId && String(user.userId) === String(product.farmerId._id || product.farmerId)); %>
+                      <% if (isOwner) { %>
+                        <a href="/farmer/edit-product/<%= product._id %>" class="pl-owner-link">Edit</a>
+                      <% } else if (product.stock > 0) { %>
                         <form action="/add-to-cart" method="POST" class="pl-add-form">
                           <input type="hidden" name="productId" value="<%= product._id %>">
                           <input type="hidden" name="quantity" value="1">

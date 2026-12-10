@@ -75,6 +75,7 @@
       </div>
     </div>
 
+    <% const isOwnStorefront = Boolean(user && user.userId && String(user.userId) === String(farmer._id)); %>
     <% if (activeListings.length > 0) { %>
       <div class="pl-surface">
         <div class="pl-list" data-view="grid">
@@ -91,11 +92,15 @@
                 <div class="pl-row-foot">
                   <div class="pl-row-price">&#8377;<%= product.price %><span>/<%= product.unit || 'kg' %></span></div>
                   <div class="pl-row-actions">
-                    <form action="/add-to-cart" method="POST" class="pl-add-form">
-                      <input type="hidden" name="productId" value="<%= product._id %>">
-                      <input type="hidden" name="quantity" value="1">
-                      <button type="submit" class="pl-add-btn">+ Add</button>
-                    </form>
+                    <% if (isOwnStorefront) { %>
+                      <a href="/farmer/edit-product/<%= product._id %>" class="pl-owner-link">Edit</a>
+                    <% } else { %>
+                      <form action="/add-to-cart" method="POST" class="pl-add-form">
+                        <input type="hidden" name="productId" value="<%= product._id %>">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="pl-add-btn">+ Add</button>
+                      </form>
+                    <% } %>
                   </div>
                 </div>
               </div>
