@@ -178,8 +178,8 @@ mongoose
     console.log("Connected to:", mongoose.connection.host);
     console.log("Database:", mongoose.connection.name);
 
-    app.listen(PORT, () => {
-      console.log(`Server is running smoothly on http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((error) => {
